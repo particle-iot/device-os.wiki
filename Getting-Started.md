@@ -11,25 +11,24 @@ Congratulations on being the owner of a brand new Spark Core! Go ahead, open the
 
 #### Step 1: Set up a simple LED circuit
 
-(This section should explain how the user can wire up an LED and a resistor to D0 in order to control it over the Spark API)
+Wire up an LED and a resistor between pin D0 and GND per the following diagram.  Make sure the short leg of the LED, the cathode, on the flattened/cut side of the LED, is pointing toward the GND pin.
+
+![Spark Core, resistor, and LED on a breadboard](https://s3.amazonaws.com/spark-assets/spark-blinky_bb.png)
 
 #### Step 2: Connect your Spark Core to the internet
 
 The Spark Core comes with software pre-installed that will connect the Core to the internet over your home Wi-Fi network and, once it's connected, let you control the Digital pins using the Spark Cloud API.
 
-(This section should explain how the user can download the _Smart Config_ app to either their iOS or Android device, and the steps necessary to provision access to the user's local Wi-Fi network. I've included existing documentation as a starting point).
-
-To Enter Smart Config Mode, press the BUT once.
-    Both the LED should start toggling.
-    Run the Smart Config App on an iPhone/itouch/Android device.
-    Enter the following information:
-    SSID: (Probably set automatically)
-    Password:
-    Gateway IP address: (Probably set automatically)
-    Key: sparkdevices2013 (Hardcoded in Spark Hardware)
-    Device Name: CC3000 (Hardcoded in Spark Hardware)
-    When the device is connected to AP, LED2 should stop toggling and turn ON after few seconds.
-    The App on phone should also display a connected successfully message.
+- Power your Core with a Micro USB cable to any USB charger or your computer.
+- Quickly click the BTN on the Core once to put it in Smart Config mode.  Two LEDs will rapidly flash slightly out of phase with each other.
+- If you have an iOS device, install the free "TI WiFi SMARTCONFIG" app from the iTunes store:
+https://itunes.apple.com/us/app/ti-wifi-smartconfig/id580969322?mt=8
+(More info below if you don't have an iOS device.)
+- Open the app, enter your Wi-Fi network password and the key sparkdevices2013 — also make sure to check that circular "checkbox" (checkcircle?) to the right of the key.  Leave the device name the default CC3000.  Watch:
+  - LED2 off means the Core got the credentials and is trying them.
+  - LED2 back on solid should coincide with an alert on your phone that the Core is connected to Wi-Fi.
+  - When LED1 stops blinking and stays on, your Core is connected to the Spark Cloud.
+- Try setting a pin high or low with an API call!  Documentation: http://docs.sparkdevices.com/
 
 
 #### Step 3: Make an API call
