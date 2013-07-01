@@ -36,4 +36,4 @@ The Core has 24 pins that you can connect a circuit to. These pins are:
 
 #### PWM Pins
 
-When you want to use the `analogWrite()` function, for instance to smoothly dim the brightness of LEDs, you need to use pins that have a timer peripheral.  People often call these PWM pins, since what they do is called Pulse Width Modulation.  The Core has 8 PWM pins: A0–A1, A4–A7, D0–D1.
+When you want to use the `analogWrite()` function on the Core, for instance to smoothly dim the brightness of LEDs, you need to use pins that have a timer peripheral.  People often call these PWM pins, since what they do is called Pulse Width Modulation.  The Core has 8 PWM pins: A0–A1, A4–A7, D0–D1.
