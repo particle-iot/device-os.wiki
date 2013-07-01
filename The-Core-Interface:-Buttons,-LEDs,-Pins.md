@@ -4,8 +4,8 @@ Take a look at the Spark Core with the USB jack facing up. There are a few impor
 
 There are two buttons on the Core: the RESET button (on the right, close to the edge of the board by the RST pin) and the USER button (closer to the center, labeled BTN). The RESET button will put the Core in a hard reset, effectively depowering and repowering the microcontroller. This is a good way to restart the application that you've downloaded onto the Core. The USER button serves three functions:
 
-- *Tap the USER button* to put the Core in _Smart Config_ mode to connect the Core to a new Wi-Fi network.
-- *Hold the USER button for two seconds* to put the Core in USB-DFU mode to reprogram it over USB.
+- *Tap* the USER button to put the Core in Smart Config mode to connect the Core to a new Wi-Fi network.
+- *Hold* the USER button for two seconds to put the Core in USB-DFU mode to reprogram it over USB.
 
 
 ### LEDs
