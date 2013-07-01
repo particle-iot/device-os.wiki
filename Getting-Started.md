@@ -28,9 +28,21 @@ https://itunes.apple.com/us/app/ti-wifi-smartconfig/id580969322?mt=8
   - LED2 off means the Core got the credentials and is trying them.
   - LED2 back on solid should coincide with an alert on your phone that the Core is connected to Wi-Fi.
   - When LED1 stops blinking and stays on, your Core is connected to the Spark Cloud.
-- Try setting a pin high or low with an API call!  Documentation: http://docs.sparkdevices.com/
+
+The Android app isn't in the Google Play store yet, but you can download the APK here: http://www.ti.com/tool/smartconfig
+
+TI also recently released a Java applet to for use on a PC.  Download it at that same link.
+
+Unfortunately TI packages these downloads as .exe files in order to ensure you agree to a license.  If, like me, you're an Android user with a Mac laptop, you'll need a friend with Windows to pop open the .exe for you.
 
 
 #### Step 3: Make an API call
 
-(This section should explain how a user can use the basic D0 to HIGH/LOW API call to turn on and off the LED connected to pin D0).
+Turn on the LED from the interwebz!!! Open up a terminal window and run this [curl](http://curl.haxx.se/) command, replacing "elroy" with your device's ID.
+
+    curl https://api.sprk.io/v1/devices/elroy -d pin=D0 -d level=HIGH
+
+Feel the power.  Change the level to LOW when you're ready to turn the LED back off.
+
+Check out the full API documentation:
+http://docs.sparkdevices.com/
