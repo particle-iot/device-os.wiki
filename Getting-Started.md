@@ -1,4 +1,4 @@
-## What's in the box
+### What's in the box
 
 Congratulations on being the owner of a brand new Spark Core! Go ahead, open the box, and let's talk about what you see. Your box should include:
 
@@ -7,13 +7,13 @@ Congratulations on being the owner of a brand new Spark Core! Go ahead, open the
 - *One USB cable*. The included USB cable is used for two things: powering the Spark Core (by connecting it to your computer, to a USB power brick, or to a USB battery pack) and reprogramming. In the long run, reprogramming the Core will generally be done wirelessly, but we have not yet implemented this functionality, so reprogramming must be done over USB.
 
 
-## Getting started
+### Getting started
 
-### Step 1: Set up a simple LED circuit
+#### Step 1: Set up a simple LED circuit
 
 (This section should explain how the user can wire up an LED and a resistor to D0 in order to control it over the Spark API)
 
-### Step 2: Connect your Spark Core to the internet
+#### Step 2: Connect your Spark Core to the internet
 
 The Spark Core comes with software pre-installed that will connect the Core to the internet over your home Wi-Fi network and, once it's connected, let you control the Digital pins using the Spark Cloud API.
 
@@ -32,6 +32,6 @@ To Enter Smart Config Mode, press the BUT once.
     The App on phone should also display a connected successfully message.
 
 
-### Step 3: Make an API call
+#### Step 3: Make an API call
 
 (This section should explain how a user can use the basic D0 to HIGH/LOW API call to turn on and off the LED connected to pin D0).
