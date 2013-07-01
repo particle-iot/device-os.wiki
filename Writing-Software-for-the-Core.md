@@ -1,29 +1,31 @@
 When using the Spark Core software package, you have access to the following libraries:
 
-- *Arduino/Wiring (mostly implemented).* Wiring is the "programming language" that Arduino uses, and is commonly described as the Arduino programming language because of this. We have ported over much of Wiring to our micro-controller (the STM32). See below for which functions have been ported, vs. which ones have not yet been ported but will be by the time we deliver the Core in September.
-- *ST Standard Peripheral Library.* ST, the manufacturers of the STM32, have a library called the ST Standard Peripheral Library that lets users write roughly the same code regardless of which ST microcontroller they are using. Experienced embedded systems designers may be most comfortable using these libraries. Please see [ST's documentation](http://www.st.com/st-web-ui/static/active/en/st_prod_software_internet/resource/technical/software/firmware/stsw-stm32054.zip) for more information on these functions.
-- *Low level GPIO.* For the daring, you can write low-level code by writing to the various registers included on the STM32 chip. Please see the (STM32 user manual)[http://link-to-stm32-user-manual] for more information.
+- *[Arduino](http://arduino.cc/en/Reference/HomePage)/[Wiring](http://wiring.org.co/reference/) (partially implemented).* Wiring is the "programming language" that Arduino uses, and is commonly described as the Arduino programming language because of this. We have ported over much of Wiring to our micro-controller (the STM32). See below for which functions have been ported, vs. which ones have not yet been ported but will be by the time we deliver the Core in September.
+- *[Newlib](http://sourceware.org/newlib/).* C library for embedded systems.  This provides, for example, the standard functions for dealing with strings and math.
+- *ST Standard Peripheral Library.* ST, the manufacturers of the STM32, have a library called the ST Standard Peripheral Library that lets users write roughly the same code regardless of which ST microcontroller they are using. Experienced embedded systems designers may be most comfortable using these libraries. For the daring, you can write low-level code by writing 1s & 0s directly to the STM32 registers. Please see the [STM32F10x Reference Manual](http://www.st.com/web/en/resource/technical/document/reference_manual/CD00171190.pdf) for more information.
 - *Messaging functions for Spark Cloud API.* Besides the basic Arduino/Wiring code, we've created our own functions for sending messages around on the internet. These functions are documented below.
 
 ### Arduino/Wiring functions
 
-(Each of the following functions should be a link to the appropriate documentation on the Arduino site. Also, I don't think I caught everything here, so let's finish fleshing this out)
-Functions currently implemented:
+Functions currently implemented, with links to the Arduino docs:
 
-- digitalWrite()
-- digitalRead()
-- analogWrite()
-- analogRead()
-- Serial.write()
-- Serial.read()
-- Serial.print()
-- Serial.println()
+- [pinMode()](http://arduino.cc/en/Reference/PinMode)
+- [digitalWrite()](http://arduino.cc/en/Reference/DigitalWrite)
+- [digitalRead()](http://arduino.cc/en/Reference/DigitalRead)
+- [analogWrite()](http://arduino.cc/en/Reference/AnalogWrite)
+- [analogRead()](http://arduino.cc/en/Reference/AnalogRead)
+- [Serial.write()](http://arduino.cc/en/Serial/Write)
+- [Serial.read()](http://arduino.cc/en/Serial/Read)
+- [Serial.print()](http://arduino.cc/en/Serial/Print)
+- [Serial.println()](http://arduino.cc/en/Serial/Println)
 
 Functions not yet implemented:
+
 - SPI
 - I2C
 - Additional Serial functions
 - Keyboard
+- Mouse
 
 There are two Serial ports on the Core: one over USB and one over the TX/RX pins on the Core. To communicate over USB, use Serial (i.e. `Serial.print()`); to communicate over the TX/RX pins, use Serial1 (i.e. `Serial1.print()`).
 
