@@ -7,7 +7,7 @@ Congratulations on being the owner of a brand new Spark Core! Go ahead, open the
 - *One USB cable*. The included USB cable is used for two things: powering the Spark Core (by connecting it to your computer, to a USB power brick, or to a USB battery pack) and reprogramming. In the long run, reprogramming the Core will generally be done wirelessly, but we have not yet implemented this functionality, so reprogramming must be done over USB.
 
 
-### Getting started
+### First steps
 
 #### Step 1: Set up a simple LED circuit
 
