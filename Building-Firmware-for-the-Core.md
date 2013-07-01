@@ -2,10 +2,8 @@
 
 - Install the latest GCC (GNU Compiler Collection) for ARM Cortex processors:
   https://launchpad.net/gcc-arm-embedded
-
 - Install dfu-util.  Mac users can install dfu-util with Homebrew, Linux users may find it in their package manager, and everyone can get it from http://dfu-util.gnumonks.org/index.html
-
-3. Make sure you are able to run `make` from the terminal window.
+- Make sure you are able to run `make` from the terminal window.
    In Windows it needs to be explicitly installed.
 
 Make sure all the above are in the PATH, so you can run them from the command line.
@@ -14,36 +12,33 @@ Make sure all the above are in the PATH, so you can run them from the command li
 ### Step 2: Compile your code
 
 - Command Line
-
   1. Change into the build directory
   2. `make clean all`
 
 - Eclipse
 
-  It is possible to build this repository with Eclipse CDT and the GNU ARM Eclipse Plug-in's
-  "CDT GNU Cross Development Tools" component, but the setup process is lengthy, detailed, and complex.
-  If you really want to use Eclipse and can't figure it out on your own let us know in the community!
-  Here are a few key build settings:
+    It is possible to build this repository with Eclipse CDT and the GNU ARM Eclipse Plug-in's
+    "CDT GNU Cross Development Tools" component, but the setup process is lengthy, detailed, and complex.
+    If you really want to use Eclipse and can't figure it out on your own let us know in the community!
 
-  - In Compiler -> Optimization, "CHECK" the "Function sections", "UNCHECK" the "Data sections".
-  - In Linker -> General -> Script file (-T), browse & select linker file "linker_stm32f10x_md_dfu.ld"
+    Here are a few key build settings:
+    - In Compiler -> Optimization, "CHECK" the "Function sections", "UNCHECK" the "Data sections".
+    - In Linker -> General -> Script file (-T), browse & select linker file "linker_stm32f10x_md_dfu.ld"
 
 
 ### Step 3: Flash your code
 
 1. Enter DFU mode by keeping the BUTTON pressed for > 1sec
-2. List the currently attached DFU capable USB devices by running the following command on host:
-
-    dfu-util -l
-
+2. List the currently attached DFU capable USB devices by running the following command on host: `dfu-util -l`
 3. The STM32 boards in usb-dfu mode should be listed as follows:
-
+```
     Found DFU: [0483:df11] devnum=0, cfg=1, intf=0, alt=0, name="@Internal Flash  /0x08000000/12*001Ka,116*001Kg"
     Found DFU: [0483:df11] devnum=0, cfg=1, intf=0, alt=1, name="@SPI Flash : SST25x/0x00000000/512*04Kg"
-
+```
 4. cd to the core-firmware/build folder and type the below command to program the core-firmware application using dfu-util:
+```bash
+# BETA TESTERS flash to 0x0800A000
+dfu-util -d 0483:df11 -a 0 -s 0x0800A000:leave -D core-firmware.bin
 
-    # BETA TESTERS flash to 0x0800A000
-    dfu-util -d 0483:df11 -a 0 -s 0x0800A000:leave -D core-firmware.bin
-
-    # LATEST MASTER WITH OTA BOOTLOADER INSTALLED flash to 0x0800C000
+# LATEST MASTER WITH OTA BOOTLOADER INSTALLED flash to 0x0800C000
+```
