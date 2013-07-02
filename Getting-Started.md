@@ -20,7 +20,7 @@ Wire up an LED and a resistor between pin D0 and GND per the following diagram. 
 The Spark Core comes with software pre-installed that will connect the Core to the internet over your home Wi-Fi network and, once it's connected, let you control the Digital pins using the Spark Cloud API.
 
 - Power your Core with a Micro USB cable to any USB charger or your computer.
-- Quickly click the BTN on the Core once to put it in Smart Config mode.  Two LEDs will rapidly flash slightly out of phase with each other.
+- Quickly click the BTN on the Core once to put it in Smart Config mode.  After a brief delay, two LEDs will rapidly flash slightly out of phase with each other.
 - If you have an iOS device, install the free "TI WiFi SMARTCONFIG" app from the iTunes store:
 https://itunes.apple.com/us/app/ti-wifi-smartconfig/id580969322?mt=8
 (More info below if you don't have an iOS device.)
