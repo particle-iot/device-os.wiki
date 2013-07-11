@@ -44,5 +44,7 @@ Turn on the LED from the interwebz!!! Open up a terminal window and run this [cu
 
 Feel the power.  Change the level to LOW when you're ready to turn the LED back off.
 
+If you get a certificate error "curl: (60) SSL certificate problem: unable to get local issuer certificate" you might need to go with a -k to turn off curl's certificate verification
+
 Check out the full API documentation:
 http://docs.sparkdevices.com/
