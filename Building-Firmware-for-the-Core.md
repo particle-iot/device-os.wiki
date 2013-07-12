@@ -8,6 +8,13 @@
 
 Make sure all the above are in the PATH, so you can run them from the command line.
 
+### Step 1.5: Beta tester? JTAG?
+
+The cores we sent out to beta testers in June have a memory map that differs from the current master branch of this repository.  **You need to base your builds off the beta-tester-mem-map tag!**
+
+    git checkout beta-tester-mem-map
+
+If you have a JTAG programmer like the STLINK/V2 that works with the STM32 and want to use the latest master, email Zachary.
 
 ### Step 2: Compile your code
 
