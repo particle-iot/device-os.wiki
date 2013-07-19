@@ -14,6 +14,8 @@ The cores we sent out to beta testers in June have a memory map that differs fro
 
     git checkout beta-tester-mem-map
 
+Then change your device ID to your name (or whatever you like) on line 14 of src/spark_utilities.c.
+
 If you have a JTAG programmer like the STLINK/V2 that works with the STM32 and want to use the latest master, email Zachary.
 
 ### Step 2: Compile your code
