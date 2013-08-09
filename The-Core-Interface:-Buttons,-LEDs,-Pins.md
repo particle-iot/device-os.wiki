@@ -25,7 +25,7 @@ There are three LEDs on the Core. The right-most LED lights up whenever the Core
 
 The Core has 24 pins that you can connect a circuit to. These pins are:
 
-- _RAW_: Connect an unregulated power source here with a voltage between 3.7V and 9V to power the Core. If you're powering the Core over USB, this pin should not be used.
+- _RAW_: Connect an unregulated power source here with a voltage between 3.7V and 9V (6V for v0.2.x) to power the Core. If you're powering the Core over USB, this pin should not be used.
 - _VCC_: This pin will output a regulated 3.3V power rail that can be used to power any components outside the Core. (Also, if you have your own 3.3V regulated power source, you can plug it in here to power the Core).
 - _VDDA_: This is a separate low-noise regulated 3.3V power rail designed for analog circuitry that may be susceptible to noise from the digital components. If you're using any sensitive analog sensors, power them from _VDDA_ instead of from _VCC_.
 - _!RST_: You can reset the Core (same as pressing the RESET button) by connecting this pin to GND.
