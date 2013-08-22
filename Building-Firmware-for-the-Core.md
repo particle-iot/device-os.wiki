@@ -41,8 +41,8 @@ If you have a JTAG programmer like the STLINK/V2 that works with the STM32 and w
 2. List the currently attached DFU capable USB devices by running the following command on host: `dfu-util -l`
 3. The STM32 boards in usb-dfu mode should be listed as follows:
 ```
-    Found DFU: [0483:df11] devnum=0, cfg=1, intf=0, alt=0, name="@Internal Flash  /0x08000000/12*001Ka,116*001Kg"
-    Found DFU: [0483:df11] devnum=0, cfg=1, intf=0, alt=1, name="@SPI Flash : SST25x/0x00000000/512*04Kg"
+    Found DFU: [1d50:607f] devnum=0, cfg=1, intf=0, alt=0, name="@Internal Flash  /0x08000000/12*001Ka,116*001Kg"
+    Found DFU: [1d50:607f] devnum=0, cfg=1, intf=0, alt=1, name="@SPI Flash : SST25x/0x00000000/512*04Kg"
 ```
 4. cd to the core-firmware/build folder and type the below command to program the core-firmware application using dfu-util:
 ```bash
