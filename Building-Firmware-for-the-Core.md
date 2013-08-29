@@ -21,8 +21,11 @@ If you have a JTAG programmer like the STLINK/V2 that works with the STM32 and w
 ### Step 2: Compile your code
 
 - Command Line
-  1. Change into the build directory
+  1. Clone core-common-lib repo first and change into the build directory
   2. `make clean all`
+  3. Change into the core-firmware\build directory
+  4. `make clean all`
+  5. OR `make clean dependents all` - This should build the dependency : libcore-common-lib.a
 
 - Eclipse
 
