@@ -52,6 +52,6 @@ If you have a JTAG programmer like the STLINK/V2 that works with the STM32 and w
 # BETA TESTERS flash to 0x0800A000
 dfu-util -d 0483:df11 -a 0 -s 0x0800A000:leave -D core-firmware.bin
 
-# LATEST MASTER WITH OTA BOOTLOADER INSTALLED flash to 0x0800C000
-dfu-util -d 1d50:607f -a 0 -s 0x0800C000:leave -D core-firmware.bin
+# LATEST MASTER WITH INTEGRATED OTA FIRMWARE UPGRADE CODE, flash to 0x08005000
+dfu-util -d 1d50:607f -a 0 -s 0x08005000:leave -D core-firmware.bin
 ```
