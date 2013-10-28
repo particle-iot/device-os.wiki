@@ -3,6 +3,7 @@
 - Install the latest GCC (GNU Compiler Collection) for ARM Cortex processors:
   https://launchpad.net/gcc-arm-embedded
 - Install dfu-util.  Mac users can install dfu-util with Homebrew, Linux users may find it in their package manager, and everyone can get it from http://dfu-util.gnumonks.org/index.html
+- Windows users: In order for the Core to show up on the dfu list, you need to replace the USB driver with a utility called [Zadig](http://zadig.akeo.ie/). Here is a [tutorial](https://github.com/pbatard/libwdi/wiki/Zadig) on using it.
 - Make sure you are able to run `make` from the terminal window.
    In Windows it needs to be explicitly installed.
 
