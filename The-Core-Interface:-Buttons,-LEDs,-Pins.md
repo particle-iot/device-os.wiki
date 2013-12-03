@@ -2,6 +2,8 @@ Take a look at the Spark Core with the USB jack facing up. There are a few impor
 
 ### Buttons
 
+NOTE AS OF 12/3/13, THIS IS OUT OF DATE: docs.spark.io + the README FOR THIS REPO LIKELY HAVE MORE UP-TO-DATE INFORMATION
+
 There are two buttons on the Core: the RESET button (on the right, close to the edge of the board by the RST pin) and the USER button (closer to the center, labeled BTN). The RESET button will put the Core in a hard reset, effectively depowering and repowering the microcontroller. This is a good way to restart the application that you've downloaded onto the Core. The USER button serves three functions:
 
 - *Tap* the USER button to put the Core in Smart Config mode to connect the Core to a new Wi-Fi network.
@@ -9,6 +11,9 @@ There are two buttons on the Core: the RESET button (on the right, close to the 
 
 
 ### LEDs
+
+NOTE AS OF 12/3/13, THIS IS OUT OF DATE: docs.spark.io + the README FOR THIS REPO LIKELY HAVE MORE UP-TO-DATE 
+INFORMATION
 
 There are three LEDs on the Core. The right-most LED lights up whenever the Core is powered. The other two LEDs display the current state of the internet connection, as follows:
 
