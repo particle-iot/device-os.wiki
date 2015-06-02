@@ -9,6 +9,8 @@ inf2cat /v /driver:%~dp0 /os:XP_X86,Vista_X86,Vista_X64,7_X86,7_X64,8_X86,8_X64,
 signtool sign /v /f cert.p12 /p p@$$word /tr http://tsa.starfieldtech.com photon.cat spark_core.cat
 ```
 
+- edit the name of the certificate file `cert.p12` and the password after `/p`. Note that the certificate does not need to be installed to the local machine.
+
 - setup your PATH so that both `inf2cat` and `signtool` are known commands, e.g. 
 `set PATH=%PATH%;"c:\program files\windows kits\8.1\bin\x86"`
 
