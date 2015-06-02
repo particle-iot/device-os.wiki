@@ -1,0 +1,49 @@
+## Describe Message Extension
+
+In newer firmware the describe response is augmented with attributes that describe the platform and modules. This will be true for both modular and mono firmware. With mono firmware, dependencies are always empty. 
+
+The user can fetch this info also by entering setup mode and sending `s` over serial.
+
+```
+"platform-id" : number
+"modules": [
+   {
+      uuid: "uuid",
+      function: "system" | "user" | "boot" | "res" | "mono",
+      location: "main" | "backup" | "factory" | "temp"
+      name: "...",   // distinguishes modules of the same scope. on the photon this is just an index, 1,2
+      version: number, // the 16-bit version of this module. each release increments this. May be 0 for modules that are never dependents.
+      max-size: number, // the maximum size for this module when OTA updating
+      dependencies: [
+          {  function: "user",  // as above
+             name: "name",  // type + name are unique for all modules in the device
+             version: number,
+             validity_checks: number,  // flags for the validity checks that were performed
+             validity_valid: number,   // the results of the validity checks.
+         }, // ... more dependencies per module
+      ]
+   }, // ... more modules
+
+]
+
+(we can rework the names to be shorter to reduce message size.)
+
+Shorter names:
+- f: function  (only first letter is used, e.g. u for user)
+- n: name (will be "0", "1", "2", since the modules aren't really named.)
+- u: uuid
+- v: version
+- s: maximum module size
+- d: list of dependencies
+- l: location (main, backup, factory, temp), again only first letter is used (m = main)
+- vc: validity checks (flags)
+- vv: validity values (results - flags)
+
+Validity flags
+- 1: image integrity
+- 2: dependencies
+- 3: image address range
+- 4: image platform
+- 5: image product
+
+The validity flags to test are set on `vc`. The results of the checks are stored in `vv`. When vv=vc then all checks were successful.
