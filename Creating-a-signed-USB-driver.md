@@ -1,3 +1,5 @@
+> This is documentation used by the Particle team to build a new USB driver. Users of Particle products do not need to follow these steps.
+
 Here's an outline of what to do to obtain a signed USB driver:
 
 - obtain a Code Signing certificate from a Trusted Certificate Authority (CA). E.g. Comodo
