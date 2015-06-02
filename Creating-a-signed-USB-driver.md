@@ -2,7 +2,7 @@
 
 Here's an outline of what to do to obtain a signed USB driver:
 
-- obtain a Code Signing certificate from a Trusted Certificate Authority (CA). E.g. Comodo
+- obtain a Code Signing certificate from a Trusted Certificate Authority (CA). E.g. Comodo (we have one for the company that expires May 28, 2016 — ask Doc if you need it)
 - download and install the Windows SDK and Windows Driver SDK - these are required to obtain the tools `signtool.exe` and `inf2cat.exe`
 - create the file run.bat with these contents:
 
