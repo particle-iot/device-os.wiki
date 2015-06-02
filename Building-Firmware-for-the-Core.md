@@ -1,3 +1,5 @@
+> Please Note: This is old documentation and possibly out of date. For the latest instructions on building, please see [README.md](../../blob/master/README.md) in the repository.
+
 ### Step 1: Install dependencies
 
 - Install the latest GCC (GNU Compiler Collection) for ARM Cortex processors:
