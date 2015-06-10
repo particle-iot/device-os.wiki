@@ -6,7 +6,7 @@ Images compiled for the Core using the present (June 2015) release of 0.3.4 do n
 
 Each 0.4.x image has a suffix that looks like this:
 
-![](https://www.dropbox.com/s/l4zmy07u4ypfy0k/Screenshot%202015-06-10%2016.17.47.png?raw=1)
+![](https://www.dropbox.com/s/kzzxtqcnoyldqqj/module_info_suffix.png?raw=1)
 
 Note that each 2 or 4 byte value is stored in "little-endian" format. This means that the bytes are stored in reverse order to the way we normally write it. For example, the product ID was given as 0x5678, but appears in the image as 7856, with the least significant byte appearing first.
 
@@ -17,7 +17,7 @@ The CRC value is the exception and this is stored in "big-endian" format. The by
 
 The image should be validated before use. This is done as follows: 
 
-- compute the CRC-32 checksum of the entire image, excluding the last 4 bytes
+- compute the CRC-32 checksum of the image, excluding the last 4 bytes
 - compare this computed checksum with the value stored in the last 4 bytes of the firmware image
 - if the image valid, the checksum values will be identical.
 
@@ -54,7 +54,24 @@ if (info_block_size>=40) {
 }
 ```
 
+Other Offsets
 
+The start of the file also contains an information block. Each item is stored in little-endian format.
+
+- offset 0, 4-bytes: module start address
+- offset 4, 4-bytes: module end address
+- offset 10, 2-bytes: module version (this is not the same as product version, it relates to the module export functions)
+- offset 12, 2-bytes: Platform ID  (6 for Photon)
+- offset 14, 1-byte: module function (5 for user firmware)
+- offset 15, 1-byte: module index (1 for user firmware)
+- offset 16, 1-byte: dependency module function (usually system, 4)
+- offset 17, 1-byte: dependency module index (usually 2, so dependency is system-part2)
+- offset 18, 1-byte: minimum version of system dependency
+
+
+## Testing
+
+This [tinker binary](https://www.dropbox.com/s/a7p2ltb0kttkxra/user-part.bin?raw=1) on the Photon can be used for testing implementations product information retrieval.
 
 
  
