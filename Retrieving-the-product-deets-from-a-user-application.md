@@ -71,9 +71,9 @@ if (info_block_size>=40) {
 }
 ```
 
-Other Offsets
+## Deets at the Start of the Firmware
 
-The start of the file also contains an information block. Each item is stored in little-endian format.
+The start of the firmware image also contains an information block. Each item is stored in little-endian format.
 
 - offset 0, 4-bytes: module start address
 - offset 4, 4-bytes: module end address
