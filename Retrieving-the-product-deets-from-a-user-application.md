@@ -71,8 +71,4 @@ The start of the file also contains an information block. Each item is stored in
 
 ## Testing
 
-This [tinker binary](https://www.dropbox.com/s/a7p2ltb0kttkxra/user-part.bin?raw=1) on the Photon can be used for testing implementations product information retrieval.
-
-
- 
- 
+This [tinker binary](https://www.dropbox.com/s/a7p2ltb0kttkxra/user-part.bin?raw=1) on the Photon can be used for testing implementation of algorithms discussed above.
