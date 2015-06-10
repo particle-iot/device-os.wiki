@@ -2,9 +2,24 @@ This note applies to user application images compiled with the 0.4.0 firmware im
 
 Images compiled for the Core using the present (June 2015) release of 0.3.4 do not contain this information.
 
+
+## Example Firmware Image
+
+This 0.4.2 [tinker binary](https://www.dropbox.com/s/a7p2ltb0kttkxra/user-part.bin?raw=1) on the Photon can be used for testing implementations of algorithms discussed here.
+
+The firmware contained these declarations in `application.cpp` to set the product co-ordinates:
+
+```
+PRODUCT_ID(0x5678);
+PRODUCT_VERSION(0xABCD);
+```
+
+These product details were given in hex to make a direct correlation with what appears in the hex dump of the firmware image. It's not a requirement, and the numbers could equally have been given in decimal.
+
+
 ## Firmware Image Suffix
 
-When the user compiles a firmware image, it has a block of information that is appended to the file. The block looks like this:
+When the user compiles a firmware image, a block of information is appended to the file. The block looks like this:
 
 ![](https://www.dropbox.com/s/kzzxtqcnoyldqqj/module_info_suffix.png?raw=1)
 
@@ -34,7 +49,7 @@ The 2-bytes stored before the checksum describe how large the information block 
 
 Following from the product ID, the next 2 bytes are the product version. 
 
-> In the example, the product version reads 'cdab' (little-endian). This corresponds to `0xABCD` that the product version was compiled with.
+> In the example, the product version reads 'cdab' (little-endian). This corresponds to the version of `0xABCD` that the firmware was compiled with.
 
 NB: the product details is only available if the length of the information block is 40 or greater.
 
@@ -69,18 +84,4 @@ The start of the file also contains an information block. Each item is stored in
 - offset 16, 1-byte: dependency module function (usually system, 4)
 - offset 17, 1-byte: dependency module index (usually 2, so dependency is system-part2)
 - offset 18, 1-byte: minimum version of system dependency
-
-
-## Testing
-
-This [tinker binary](https://www.dropbox.com/s/a7p2ltb0kttkxra/user-part.bin?raw=1) on the Photon can be used for testing implementation of algorithms discussed above.
-
-The firmware contained these declarations:
-
-```
-PRODUCT_ID(0x5678);
-PRODUCT_VERSION(0xABCD);
-```
-
-These product details were given in hex to make a direct correlation with what appears in the hex dump of the firmware image. It's not a requirement, and the numbers could equally have been given in decimal.
 
