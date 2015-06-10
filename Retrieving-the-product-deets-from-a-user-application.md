@@ -7,7 +7,7 @@ Images compiled for the Core using the present (June 2015) release of 0.3.4 do n
 
 This 0.4.2 [tinker binary](https://www.dropbox.com/s/a7p2ltb0kttkxra/user-part.bin?raw=1) on the Photon can be used for testing implementations of algorithms discussed here.
 
-The firmware contained these declarations in `application.cpp` to set the product co-ordinates:
+The firmware sources contained these declarations in `application.cpp` which set the product co-ordinates:
 
 ```
 PRODUCT_ID(0x5678);
