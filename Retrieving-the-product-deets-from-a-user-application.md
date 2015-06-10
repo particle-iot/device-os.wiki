@@ -4,35 +4,37 @@ Images compiled for the Core using the present (June 2015) release of 0.3.4 do n
 
 ## Firmware Image Suffix
 
-Each 0.4.x image has a suffix that looks like this:
+When the user compiles a firmware image, it has a block of information that is appended to the file. The block looks like this:
 
 ![](https://www.dropbox.com/s/kzzxtqcnoyldqqj/module_info_suffix.png?raw=1)
 
-Note that each 2 or 4 byte value is stored in "little-endian" format. This means that the bytes are stored in reverse order to the way we normally write it. For example, the product ID was given as 0x5678, but appears in the image as 7856, with the least significant byte appearing first.
+Note that 2 or 4 byte values are stored in "little-endian" format. This means that the bytes are stored in reverse order to the way we normally write it. For example, the product ID was given as 0x5678, but appears in the image as '7856', with the least significant byte appearing first.
 
-The CRC value is the exception and this is stored in "big-endian" format. The bytes appear in their natural reading order, with most significant byte first and bytes of lower significance following.
+The CRC value is the exception and this is stored in "big-endian" format. The bytes appear in their natural reading order, with most significant byte first followed by bytes of lesser significance.
 
 
 ## Validating the Image
 
-The image should be validated before use. This is done as follows: 
+The firmware image should be validated before use. This is done as follows: 
 
-- compute the CRC-32 checksum of the image, excluding the last 4 bytes
+- compute the CRC-32 checksum of the image, excluding the last 4 bytes (so bytes 0 through N-4, where N is the length of the file.)
 - compare this computed checksum with the value stored in the last 4 bytes of the firmware image
 - if the image valid, the checksum values will be identical.
 
 
 ## Finding the location of Product Info
 
-The 2-bytes that are stored before the checksum describe how large the information block is that precedes the checksum. In the example, this is `2800` (little-endian), which in regular notation is 0x0028, or 40 bytes.
+The 2-bytes stored before the checksum describe how large the information block is that precedes the checksum. It tells you the location of the information block as number of bytes bytes before the CRC-32. Since the CRC-32 is always 4 bytes, add 4 to this to get the offset from the end of the file.
 
-This means the product details start 40 bytes before the CRC-32. Since the CRC-32 is always 4 bytes,  this is equivalently 44 bytes before the end of the file.
+> In the example, the 2-bytes before the checksum is `2800` (little-endian), which in regular notation is 0x0028, or 40 bytes.
 
-In the example, the end of the file is offset `0x1272` (4722). Subtracting 44 decimal gives an offset of 4682, or `0x124A` in hex.
+> This means the product details start 40 bytes before the CRC-32. Since the CRC-32 is always 4 bytes,  this is equivalently 44 bytes before the end of the file.
 
-The data at that location is `7856` (little-endian) or `0x5678`. In the test firmware the product ID was set to `0x5678`. 
+> The end of the file is offset `0x1272` (4722 decimal). Subtracting 44 decimal gives an offset of 4682, or `0x124A` in hex. The data at that location is `7856` (little-endian) or `0x5678`. In the firmware image, the product ID was set to `0x5678`. 
 
-The 2 bytes following are the product version. Here it was set to 0xABCD.
+Following from the product ID, the next 2 bytes are the product version. 
+
+> In the example, the product version reads 'cdab' (little-endian). This corresponds to `0xABCD` that the product version was compiled with.
 
 NB: the product details is only available if the length of the information block is 40 or greater.
 
@@ -72,3 +74,13 @@ The start of the file also contains an information block. Each item is stored in
 ## Testing
 
 This [tinker binary](https://www.dropbox.com/s/a7p2ltb0kttkxra/user-part.bin?raw=1) on the Photon can be used for testing implementation of algorithms discussed above.
+
+The firmware contained these declarations:
+
+```
+PRODUCT_ID(0x5678);
+PRODUCT_VERSION(0xABCD);
+```
+
+These product details were given in hex to make a direct correlation with what appears in the hex dump of the firmware image. It's not a requirement, and the numbers could equally have been given in decimal.
+
