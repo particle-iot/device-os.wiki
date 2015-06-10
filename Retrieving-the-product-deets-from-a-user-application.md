@@ -23,6 +23,8 @@ When the user compiles a firmware image, a block of information is appended to t
 
 ![](https://www.dropbox.com/s/kzzxtqcnoyldqqj/module_info_suffix.png?raw=1)
 
+(this shows the last few lines of the hex dump produced using `xxd firmware.bin`)
+
 Note that 2 or 4 byte values are stored in "little-endian" format. This means that the bytes are stored in reverse order to the way we normally write it. For example, the product ID was given as 0x5678, but appears in the image as '7856', with the least significant byte appearing first.
 
 The CRC value is the exception and this is stored in "big-endian" format. The bytes appear in their natural reading order, with most significant byte first followed by bytes of lesser significance.
