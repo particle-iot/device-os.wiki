@@ -6,7 +6,7 @@ Images compiled for the Core using the present (June 2015) release of 0.3.4 do n
 
 Each 0.4.x image has a suffix that looks like this:
 
-![](https://www.dropbox.com/s/l4zmy07u4ypfy0k/Screenshot%202015-06-10%2016.17.47.png)
+![](https://www.dropbox.com/s/l4zmy07u4ypfy0k/Screenshot%202015-06-10%2016.17.47.png?raw=1)
 
 Note that each 2 or 4 byte value is stored in "little-endian" format. This means that the bytes are stored in reverse order to the way we normally write it. For example, the product ID was given as 0x5678, but appears in the image as 7856, with the least significant byte appearing first.
 
