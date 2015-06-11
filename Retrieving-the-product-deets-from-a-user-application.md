@@ -87,3 +87,19 @@ The start of the firmware image also contains an information block. Each item is
 - offset 17, 1-byte: dependency module index (usually 2, so dependency is system-part2)
 - offset 18, 1-byte: minimum version of system dependency
 
+With user firmware binaries, the information appears at the offsets given above. However, in system firmware binaries, the information appears offset by 388 bytes. This is to make room for the Interrupt Vector table that must appear at the start of the binary.
+
+### Deets at the End of Firmware
+
+Offsets are given from the end. Multibyte values are stored starting at the offset address and subsequent bytes stored at the next higher address (as usual)
+
+- offset 0, end of file
+- offset -4, 4-bytes: CRC-32 (in bit-endian order)
+- offset -6, 2-bytes: size of suffix block (little endian, and all following are LE.)
+- offset -38, 32-bytes: UUID of the binary
+- offset -40, 2-bytes: reserved (zero)
+
+When the size of the suffix block is >= 40, we have these additional elements:
+- offset -42, 2-bytes: product version
+- offset -44, 2-bytes: product id
+ 
