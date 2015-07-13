@@ -31,5 +31,5 @@ Release Tags and Branches
 - When the release branch is ready for releasing to staging, tag with a release candidate. e.g. `0.4.3-rc1`
 - Iterate on the release, fixing any bugs that are found, and tagging new release candidates for pushing to staging.
 - Once the release passes all tests on staging, tag with the final release number X.Y.Z and push to production. 
-- merge the release branch back into master and develop
+- merge the release branch back into master and develop and delete the release branch.
 
