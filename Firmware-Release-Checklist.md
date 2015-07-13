@@ -1,18 +1,35 @@
 
-- Edit user/inc/particle_version.h to bump the `PARTICLE` version constant.
-- Ensure the module versions have been bumped if there were changes. 
- - bump `SYSTEM_PART1_MODULE_VERSION` in `modules/photon/system-part1/import.mk` if there were changes to any of these libraries: communications, services, LED handling (in platform), WICED wifi resources 
- - bump `SYSTEM_PART2_MODULE_VERSION` in `modules/photon/system-part2/import.mk` for changes to hal, platform, WICED
- - bump `USER_PART_MODULE_VERSION` in `modules/photon/user-part/import.mk` if the default user application (tinker) changes.
- - after bumping versions, perform a clean build of the modules directory:
+# Release Checklist
+
+- create a new release branch `release/X.Y.Z` based on develop and check out that branch.
+- perform a clean build of the modules directory:
 ```
 cd modules
 make PLATFORM=photon clean all
 ```
 
-- edit `hal/src/photon/wiced_test_mfg_combined.mk`, bumping `VERSION=` and `VERSION_STRING=` 
- - be sure to follow the instructions at the top of that file on setting up the photon-wiced repo and switching to the correct branch
+- view `hal/src/photon/wiced_test_mfg_combined.mk`
+ - be sure to follow the instructions at the top of that file on setting up the photon-wiced repo and switching to the correct branch in that repo
 - on OSX, `cd hal/src/photon` and run `./make_combined.sh PLATFORM_ID=6` this will produce the release artefacts in `build/target/release-<VERSION>/`
-- in order to produce the latest `wl.exe` for USI (which reports the firmware version), run `make -f wiced_test_mfg_combined.mk PLATFORM_ID=6` should on Windows.
+- in order to produce the latest `wl.exe` for USI (which reports the firmware version), run `make -f wiced_test_mfg_combined.mk PLATFORM_ID=6` on Windows.
 
+Add tags for this release candidate in the format `X.Y.Z-rcN`, e.g. 0.4.5-rc2 for the 2nd push to staging.
+
+In the `develop` branch prepare for the next release:
+
+ - Edit user/inc/particle_version.h to bump the `PARTICLE_VERSION` version constant to reflect the next version.
+ - Bump module versions in preparation for the next release. This also keeps anyone building from sources on the develop branch ahead of the version deployed to the cloud.
+  - bump `SYSTEM_PART1_MODULE_VERSION` in `modules/photon/system-part1/import.mk` 
+  - bump `SYSTEM_PART2_MODULE_VERSION` in `modules/photon/system-part2/import.mk` 
+  - bump `USER_PART_MODULE_VERSION` in `modules/photon/user-part/import.mk` if the default user application (tinker) changes.
+ - Edit `hal/src/photon/wiced_test_mfg_combined.mk`, bumping `VERSION=` and `VERSION_STRING=` to the next version 
+
+
+Release Tags and Branches
+
+- When all the features required for a release are merged into develop, create a new release branch `release/X.Y.Z`. The branch is feature-frozen and only critical fixes, docs go into that branch.
+- When the release branch is ready for releasing to staging, tag with a release candidate. e.g. `0.4.3-rc1`
+- Iterate on the release, fixing any bugs that are found, and tagging new release candidates for pushing to staging.
+- Once the release passes all tests on staging, tag with the final release number X.Y.Z and push to production. 
+- merge the release branch back into master and develop
 
