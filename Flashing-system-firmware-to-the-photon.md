@@ -3,7 +3,7 @@
 
 Updating system firmware:
 
-- download the system-part1 and system-part2 files for your device (Photon/P1) from the [github releases page](https://github.com/spark/firmware/releases/)
+- download the `system-part1` and `system-part2` files for your device (Photon/P1) from the [github releases page](https://github.com/spark/firmware/releases/)
 - Put the device in [DFU mode](http://docs.particle.io/photon/modes/#selecting-various-modes-dfu-mode-device-firmware-upgrade) (flashing yellow LED)
 - open a terminal window, change to the directory where you downloaded the files above, and run these commands:
 
