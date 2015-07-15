@@ -2,6 +2,12 @@
 # Release Checklist
 
 - create a new release branch `release/X.Y.Z` based on develop and check out that branch.
+- Bump module versions in preparation for the release. The versions are deliberately not bumped until the
+ actual release so that users who were building from source will also get the updated release when it is available in the cloud.
+  - bump `SYSTEM_PART1_MODULE_VERSION` in `modules/photon/system-part1/import.mk` 
+  - bump `SYSTEM_PART2_MODULE_VERSION` in `modules/photon/system-part2/import.mk` 
+  - bump `USER_PART_MODULE_VERSION` in `modules/photon/user-part/import.mk` if the default user application (tinker) changes.
+ 
 - perform a clean build of the modules directory:
 ```
 cd modules
@@ -18,10 +24,6 @@ Add tags for this release candidate in the format `X.Y.Z-rcN`, e.g. 0.4.5-rc2 fo
 In the `develop` branch prepare for the next release:
 
  - Edit user/inc/particle_version.h to bump the `PARTICLE_VERSION` version constant to reflect the next version.
- - Bump module versions in preparation for the next release. This also keeps anyone building from sources on the develop branch ahead of the version deployed to the cloud.
-  - bump `SYSTEM_PART1_MODULE_VERSION` in `modules/photon/system-part1/import.mk` 
-  - bump `SYSTEM_PART2_MODULE_VERSION` in `modules/photon/system-part2/import.mk` 
-  - bump `USER_PART_MODULE_VERSION` in `modules/photon/user-part/import.mk` if the default user application (tinker) changes.
  - Edit `hal/src/photon/wiced_test_mfg_combined.mk`, bumping `VERSION=` and `VERSION_STRING=` to the next version 
 
 
@@ -32,4 +34,3 @@ Release Tags and Branches
 - Iterate on the release, fixing any bugs that are found, and tagging new release candidates for pushing to staging.
 - Once the release passes all tests on staging, tag with the final release number X.Y.Z and push to production. 
 - merge the release branch back into master and develop and delete the release branch.
-
