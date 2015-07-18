@@ -16,14 +16,14 @@ make PLATFORM=photon clean all
 
 - view `hal/src/photon/wiced_test_mfg_combined.mk`
  - be sure to follow the instructions at the top of that file on setting up the photon-wiced repo and switching to the correct branch in that repo
-- on OSX, `cd hal/src/photon` and run `./make_combined.sh PLATFORM_ID=6` this will produce the release artefacts in `build/target/release-<VERSION>/`
+- on OSX, `cd hal/src/photon` and run `./make_combined.sh PLATFORM_ID=6` this will produce the release artefacts in `build/target/release-<VERSION>/`  (you may need to edit `make_combined.sh` to set the location if the firmware and photon-wiced repo.) 
 - in order to produce the latest `wl.exe` for USI (which reports the firmware version), run `make -f wiced_test_mfg_combined.mk PLATFORM_ID=6` on Windows.
 
 Add tags for this release candidate in the format `X.Y.Z-rcN`, e.g. 0.4.5-rc2 for the 2nd push to staging.
 
 In the `develop` branch prepare for the next release:
 
- - Edit user/inc/particle_version.h to bump the `PARTICLE_VERSION` version constant to reflect the next version.
+ - Edit system/inc/particle_version.h to bump the `PARTICLE_VERSION` version constant to reflect the next version.
  - Edit `hal/src/photon/wiced_test_mfg_combined.mk`, bumping `VERSION=` and `VERSION_STRING=` to the next version 
 
 
