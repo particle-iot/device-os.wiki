@@ -1,3 +1,5 @@
+[NOT IMPLEMENTED YET]
+
 The Photon/P1 (and future STM32F2 platforms) uses "modular firmware" where the system firmware and application firmware are stored in separate binaries, and can be updated independently.
 
 The Photon/P1 units were programmed in the factory with non-modular firmware ("monolithic"), release RC4. The RC4 firmware doesn't contain our full firmware API, but rather just the functions required to setup WiFi and connect to the cloud. To get the full API, the firmware needs updating.
