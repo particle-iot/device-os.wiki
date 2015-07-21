@@ -24,7 +24,7 @@ Add tags for this release candidate in the format `X.Y.Z-rcN`, e.g. 0.4.5-rc2 fo
 In the `develop` branch prepare for the next release:
 
  - Edit system/inc/particle_version.h to bump the `PARTICLE_VERSION` version constant to reflect the next version.
- - Edit `hal/src/photon/wiced_test_mfg_combined.mk`, bumping `VERSION=` and `VERSION_STRING=` to the next version 
+ - Edit `build/version.mk`, bumping `VERSION=` and `VERSION_STRING=` to the next version 
 
 
 Release Tags and Branches
