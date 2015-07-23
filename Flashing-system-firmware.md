@@ -19,3 +19,6 @@ dfu-util -d 2b04:d008 -a 0 -s 0x8020000 -D system-part1-0.4.3-p1.bin
 dfu-util -d 2b04:d008 -a 0 -s 0x8060000:leave -D system-part2-0.4.3-p1.bin
 ```
 
+
+
+TODO: update with the level of detail described here - https://community.particle.io/t/photon-losing-wifi/12321/6?u=mdma
