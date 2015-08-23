@@ -1,3 +1,8 @@
+# Testing
+
+- build `TEST=wiring/api` and verify the build succeeds. (No need to flash this to a device.)
+- build `TEST=wiring/no_fixture`, flash to a Photon and verify all tests pass. 
+
 
 # Release Checklist
 
