@@ -1,7 +1,7 @@
 # Testing
 
 - build `TEST=wiring/api` and verify the build succeeds. (No need to flash this to a device.)
-- build `TEST=wiring/no_fixture`, flash to a Photon and verify all tests pass. 
+- build `TEST=wiring/no_fixture`, flash to a Core and a Photon and verify all tests pass. (When building on the core, clean all COMPILE_LTO=y is needed for the code to fit into available flash.)
 
 
 # Release Checklist
