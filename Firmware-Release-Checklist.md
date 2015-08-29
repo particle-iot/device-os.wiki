@@ -1,8 +1,8 @@
 # Testing
 
 - build `TEST=wiring/api` and verify the build succeeds. (No need to flash this to a device.)
-- build `TEST=wiring/no_fixture`, flash to a Core and a Photon and verify all tests pass. (When building on the core, clean all COMPILE_LTO=y is needed for the code to fit into available flash.)
-
+- build `TEST=wiring/no_fixture`, flash to a Core and a Photon and verify all tests pass. Connect serial, press 't' to start tests. (When building on the core, clean all COMPILE_LTO=y is needed for the code to fit into available flash.)
+- build `TEST=wiring/networking`, flash and verify.
 
 # Release Checklist
 
@@ -12,7 +12,7 @@
   - bump `SYSTEM_PART1_MODULE_VERSION` in `modules/photon/system-part1/import.mk` 
   - bump `SYSTEM_PART2_MODULE_VERSION` in `modules/photon/system-part2/import.mk` 
   - bump `USER_PART_MODULE_VERSION` in `modules/photon/user-part/import.mk` if the default user application (tinker) changes.
- 
+- update https://github.com/spark/firmware/blob/develop/system/system-versions.md 
 - perform a clean build of the modules directory:
 ```
 cd modules
