@@ -40,10 +40,10 @@ Shorter names:
 - vv: validity values (results - flags)
 
 Validity flags
-- 1: image integrity
-- 2: dependencies
-- 3: image address range
-- 4: image platform
-- 5: image product
+- 2: image integrity (crc32 check)
+- 4: dependencies (dependences satisfied)
+- 8: image address range (valid address range for the module)
+- 16: image platform (matches expected platform)
+- 32: image product (matches expected product)
 
 The validity flags to test are set on `vc`. The results of the checks are stored in `vv`. When vv=vc then all checks were successful.
