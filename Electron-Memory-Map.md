@@ -13,7 +13,7 @@ Proposed layout:
 - EEPROM1: 0x800C0000 (16k)
 - EEPROM2: 0x80100000 (64k only 16k used.)
 
-So far this is identical to the Photon
+So far this is identical to the Photon. The system modules and application regions are different:
 
 - System part1: 0x8020000 (128k)
 - System part2: 0x8040000 (128k)
