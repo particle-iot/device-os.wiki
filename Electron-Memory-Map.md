@@ -19,7 +19,7 @@ So far this is identical to the Photon. The system modules and application regio
 - System part2: 0x8040000 (128k)
 - System part3: 0x8060000 (128k)
 - Application: 0x8080000 (128k)
-- Factory Reset/Application 2: 0x80A0000 (128k)
+- Factory Reset/Extended Application: 0x80A0000 (128k)
 - OTA region: 0x80C0000 (128k)
 - Decompress region: 0x80E0000 (128k)
 
