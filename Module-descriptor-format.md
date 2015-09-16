@@ -14,6 +14,7 @@ The user can fetch this info also by entering setup mode and sending `s` over se
       name: "...",   // distinguishes modules of the same scope. on the photon this is just an index, 1,2
       version: number, // the 16-bit version of this module. each release increments this. May be 0 for modules that are never dependents.
       max-size: number, // the maximum size for this module when OTA updating
+      flags: number,    // flags for this module
       dependencies: [
           {  function: "user",  // as above
              name: "name",  // type + name are unique for all modules in the device
@@ -38,6 +39,7 @@ Shorter names:
 - l: location (main, backup, factory, temp), again only first letter is used (m = main)
 - vc: validity checks (flags)
 - vv: validity values (results - flags)
+- b: flags - when not present all flags are 0. bit 0 (1) means the module is minimal. (Applies to system-part2 in Photon update-zero image.)
 
 Validity flags
 - 2: image integrity (crc32 check)
