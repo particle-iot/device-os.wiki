@@ -30,7 +30,8 @@ The user can fetch this info also by entering setup mode and sending `s` over se
 (we can rework the names to be shorter to reduce message size.)
 
 Shorter names:
-- f: function  (only first letter is used, e.g. u for user)
+- p: platform-id
+- f: function  (only first letter is used, e.g. u for user, s for system)
 - n: name (will be "0", "1", "2", since the modules aren't really named.)
 - u: uuid
 - v: version
