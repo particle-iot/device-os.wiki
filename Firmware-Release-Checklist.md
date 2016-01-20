@@ -9,10 +9,11 @@
 - create a new release branch `release/X.Y.Z` based on develop and check out that branch.
 - Bump module versions in preparation for the release. The versions are deliberately not bumped until the
  actual release so that users who were building from source will also get the updated release when it is available in the cloud.
-  - bump `SYSTEM_PART1_MODULE_VERSION` in `modules/photon/system-part1/import.mk` 
-  - bump `SYSTEM_PART2_MODULE_VERSION` in `modules/photon/system-part2/import.mk` 
+  - bump `SYSTEM_PART1_MODULE_VERSION` in `modules/shared/stm32f2xx/import.mk` 
+  - bump `SYSTEM_PART2_MODULE_VERSION` in `modules/shared/stm32f2xx/import.mk` 
   - bump `USER_PART_MODULE_VERSION` in `modules/photon/user-part/import.mk` if the default user application (tinker) changes.
 - update https://github.com/spark/firmware/blob/develop/system/system-versions.md 
+- update `system/inc/system_version.h`, adding defines for the new version
 - perform a clean build of the modules directory:
 ```
 cd modules
@@ -28,7 +29,7 @@ Add tags for this release candidate in the format `vX.Y.Z-rc.N`, e.g. v0.4.5-rc.
 
 In the `develop` branch prepare for the next release:
 
- - Edit system/inc/particle_version.h to bump the `PARTICLE_VERSION` version constant to reflect the next version.
+ - Edit system/inc/system_version.h to bump the `PARTICLE_VERSION` version constant to reflect the next version.
  - Edit `build/version.mk`, bumping `VERSION=` and `VERSION_STRING=` to the next version 
 
 
