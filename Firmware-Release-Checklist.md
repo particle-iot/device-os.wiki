@@ -22,17 +22,24 @@ In `firmware/modules/shared/system_module_version.mk`
 cd modules
 make PLATFORM=photon clean all
 ```
-
-```
-// NOTE THE FOLLOWING APPEARS TO BE OUTDATED
-- view `hal/src/photon/wiced_test_mfg_combined.mk`
-  - be sure to follow the instructions at the top of that file on setting up the photon-wiced repo and switching to the correct branch in that repo
-- on OSX, `cd hal/src/photon` and run `./make_combined.sh PLATFORM_ID=6` this will produce the release artifacts in `build/target/release-<VERSION>/`  (you may need to edit `make_combined.sh` to set the location if the firmware and photon-wiced repo.) 
-- in order to produce the latest `wl.exe` for USI (which reports the firmware version), run `make -f wiced_test_mfg_combined.mk PLATFORM_ID=6` on Windows.
-```
-
+- run `build/make_release.sh` to create ALL system firmware binaries
+  - binaries are available in `build/releases`
+- add docs to a feature branch in the docs repo
+- update CHANGELOG.md in firmware repo, add links to issues and/or documentation for each change
 - Add tags for this release candidate in the format `vX.Y.Z-rc.N`, e.g. v0.5.0-rc.1 for the 1st push to staging `git tag v0.5.0-rc.1`
-- When pushing this tag, make sure to push explicitly to prevent potentially old/deleted/rebased tags from being pushed: `git push origin v0.5.0-rc.1`
+  - When pushing this tag, make sure to push explicitly to prevent potentially old/deleted/rebased tags from being pushed: `git push origin v0.5.0-rc.1`
+- ask Dave/Wojtek to add to compile service on staging
+- perform OTA update on staging against the new release. Verify system firmware version using 'v' over serial.
+- ask compile server team to configure compile server on prod
+- create github release for the tag 
+  - copy changelog notes
+  - previous release steps. 
+  - upload built system firmware images
+- inform CLI team of new system firmware images so they can make a new CLI release
+- write up draft release announcement in Particle Firmware updates thread on discourse - copy change log notes
+- when new CLI version is released and firmware release available in Build, publish the announcement
+  - merge the release branch back into develop. don't delete the branch - it's used by the compile service.
+
 
 # Post Release Checklist
 
@@ -42,10 +49,23 @@ In the `develop` branch prepare for the next release:
  - Edit `build/version.mk`, bumping `VERSION=` and `VERSION_STRING=` to the next version 
 
 
-# Release Tags and Branches
+# Release Tags and Branches Process
 
 - When all the features required for a release are merged into develop, create a new release branch `release/vX.Y.Z`. The branch is feature-frozen and only critical fixes, docs go into that branch.
 - When the release branch is ready for releasing to staging, tag with a release candidate. e.g. `v0.5.0-rc.1`
 - Iterate on the release, fixing any bugs that are found, and tagging new release candidates for pushing to staging.
 - Once the release passes all tests on staging, tag with the final release number X.Y.Z and push to production `git tag v0.5.0` and `git push origin v0.5.0`. 
-- Merge the release branch back into `develop`.
+- Merge the release branch back into `develop`. don't delete the branch - it's used by the compile service.
+
+
+# MFG Image
+
+```
+// NOTE THE FOLLOWING APPEARS TO BE OUTDATED
+- view `hal/src/photon/wiced_test_mfg_combined.mk`
+  - be sure to follow the instructions at the top of that file on setting up the photon-wiced repo and switching to the correct branch in that repo
+- on OSX, `cd hal/src/photon` and run `./make_combined.sh PLATFORM_ID=6` this will produce the release artifacts in `build/target/release-<VERSION>/`  (you may need to edit `make_combined.sh` to set the location if the firmware and photon-wiced repo.) 
+- in order to produce the latest `wl.exe` for USI (which reports the firmware version), run `make -f wiced_test_mfg_combined.mk PLATFORM_ID=6` on Windows.
+```
+
+There's also this checklist for MFG image https://particle.faqt.co/faqt/4906
