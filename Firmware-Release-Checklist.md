@@ -13,7 +13,7 @@
 In `firmware/modules/shared/system_module_version.mk`
   - bump `SYSTEM_PART1_MODULE_VERSION`
   - bump `SYSTEM_PART2_MODULE_VERSION`
-  - bump `USER_PART_MODULE_VERSION` if the default user application (tinker) changes.
+  - bump `USER_PART_MODULE_VERSION` if the interface to user apps changes.
 - update `firmware/system/system-versions.md`
 - check `system/inc/system_version.h` making sure `SYSTEM_VERSION` reflects the next version and proper defines are included.
 - check `build/version.mk`, making sure VERSION= and VERSION_STRING= are set to the correct version
