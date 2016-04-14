@@ -6,7 +6,7 @@
 
 # Release Checklist
 
-- create a new release branch `release/X.Y.Z` or `release/X.Y.Z-rc.n` (if pre-release), based on develop and check out that branch.
+- create a new release branch `release/vX.Y.Z` or `release/vX.Y.Z-rc.n` (if pre-release), based on develop and check out that branch.
   - Note that once a branch is pushed to staging, then production, it should not be updated directly or else production will be affected.  Instead a new branch should be checked out and the release process should be followed for staging and production again.
 - Bump module versions in preparation for the release. The versions are deliberately not bumped until the
  actual release so that users who were building from source will also get the updated release when it is available in the cloud.
