@@ -31,13 +31,13 @@ make PLATFORM=photon clean all
   - When pushing this tag, make sure to push explicitly to prevent potentially old/deleted/rebased tags from being pushed: `git push origin v0.5.0-rc.1`
 - ask Dave/Wojtek to add to compile service on staging
 - perform OTA update on staging against the new release. Verify system firmware version using 'v' over serial.
-- ask compile server team to configure compile server on prod
+- ask compile server team to configure compile server on prod (Try not to do this on a Friday)
 - create github release for the tag 
   - copy changelog notes
   - previous release steps. 
   - upload built system firmware images
 - inform CLI team of new system firmware images so they can make a new CLI release
-- write up draft release announcement in Particle Firmware updates thread on discourse - copy change log notes
+- write up draft release announcement in [Particle Firmware Updates Thread](https://community.particle.io/t/particle-firmware-update-thread/14378) - copy change log notes
 - when new CLI version is released and firmware release available in Build, publish the announcement
   - merge the release branch back into develop. don't delete the branch - it's used by the compile service.
 
