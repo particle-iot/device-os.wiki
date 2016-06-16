@@ -15,7 +15,7 @@ In `firmware/modules/shared/system_module_version.mk`
   - bump `SYSTEM_PART2_MODULE_VERSION`
   - bump `USER_PART_MODULE_VERSION` if the interface to user apps changes.
 - update `firmware/system/system-versions.md`
-- check `system/inc/system_version.h` making sure `SYSTEM_VERSION` reflects the next version and proper defines are included.
+- check `system/inc/system_version.h` making sure `SYSTEM_VERSION` reflects the next version and proper defines are included.  Proper defines include `#define SYSTEM_VERSION_v060RC1  0x00060001` for SYSTEM_VERSION and `#define SYSTEM_VERSION_060RC1` for Library/App creators.
 - check `build/version.mk`, making sure VERSION= and VERSION_STRING= are set to the correct version
 - update `build/release.sh`, adding new VERSION="0.5.0-rc.1" targets
 - perform a clean build of the modules directory:
