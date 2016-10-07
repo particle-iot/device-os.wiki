@@ -1,3 +1,5 @@
+> As of 10/7/2016 this process is out of date.  There are many more tests that take place before each release, and other files that need updating.  TODO: update this process.
+
 # Testing
 
 - build `TEST=wiring/api` and verify the build succeeds. (No need to flash this to a device.)
